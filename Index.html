@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinanceExpress | Szybka Pożyczka | Przelew 15 min | od 3 000 zł</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo, .nav-links a, .btn, .card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        @keyframes shine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes floatMoney {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-80px) rotate(15deg); opacity: 0; }
+        }
+        
+        .animate-in {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.96);
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1b4a6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #f59e0b;
+            background: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #f59e0b;
+        }
+        .btn-outline {
+            border: 1.5px solid #1e3a5f;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .btn-outline:hover {
+            background: #1e3a5f;
+            color: white !important;
+        }
+
+        .hero {
+            padding: 60px 0 40px;
+            background: linear-gradient(145deg, #f8fafd 0%, #ecf2f9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 20px;
+            border-left: 4px solid #f59e0b;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #2d6a4f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .highlight {
+            color: #f59e0b;
+            background: none;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255,255,255,0.7);
+            padding: 8px 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f59e0b;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 48px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 10px 15px -5px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -12px rgba(245,158,11,0.4);
+        }
+        .hero-image {
+            flex: 1;
+            background: #fff;
+            border-radius: 40px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        .badge-rapide {
+            background: #d9f99d;
+            color: #2c5f2d;
+            border-radius: 60px;
+            padding: 8px 18px;
+            font-weight: 800;
+            display: inline-block;
+            animation: pulseGlow 1.5s infinite;
+        }
+        .transfer-animation {
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e4a76;
+        }
+        .transfer-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #1e4a76, #f59e0b);
+            background-size: 200% 100%;
+            animation: shine 1.5s infinite linear;
+            border-radius: 3px;
+        }
+        .floating-icons i {
+            animation: floatMoney 1.2s infinite ease-in-out;
+            display: inline-block;
+            margin: 0 4px;
+        }
+        .features {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #1e4a76);
+            margin: 15px auto 0;
+            border-radius: 4px;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 32px;
+            padding: 28px 22px;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #e9eef3;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #f59e0b;
+        }
+        .feature-card i {
+            font-size: 2.8rem;
+            color: #f59e0b;
+            margin-bottom: 18px;
+        }
+        .loan-offers {
+            background: #fff;
+            padding: 70px 0;
+        }
+        .loan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .loan-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid #eef2f8;
+            transition: all 0.3s;
+        }
+        .loan-card:hover {
+            transform: translateY(-6px);
+            border-color: #f59e0b;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+        }
+        .loan-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f2b3d;
+        }
+        .loan-detail {
+            margin: 15px 0;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 15px;
+        }
+        .btn-sm {
+            background: #f1f5f9;
+            padding: 10px 0;
+            text-align: center;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 20px;
+            display: block;
+            text-decoration: none;
+            color: #1e3a5f;
+            transition: 0.2s;
+        }
+        .btn-sm:hover {
+            background: #f59e0b;
+            color: white;
+        }
+        .premium-showcase {
+            background: linear-gradient(135deg, #fef9e6, #ffffff);
+            padding: 40px 0 60px;
+            border-radius: 48px;
+            margin: 20px 0 30px;
+        }
+        .card-tiers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .tier-card {
+            background: white;
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            width: 200px;
+            transition: 0.3s;
+        }
+        .tier-card:hover { transform: scale(1.03); }
+        .tier-card img {
+            width: 100%;
+            max-width: 140px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+        /* PROFESSIONAL TESTIMONIALS WITH REAL PHOTOS */
+        .testimonials {
+            background: #f9fafc;
+            padding: 70px 0;
+        }
+        .testi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .testi-card {
+            background: white;
+            border-radius: 32px;
+            padding: 28px;
+            flex: 1;
+            min-width: 340px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border-left: 6px solid #f59e0b;
+            transition: 0.2s;
+        }
+        .testi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+        }
+        .stars { color: #fbbf24; margin-bottom: 12px; font-size: 1.2rem; letter-spacing: 2px; }
+        .testi-text { font-size: 1rem; line-height: 1.55; margin: 15px 0; color: #2c3e4e; font-weight: 500; }
+        .client-info { display: flex; align-items: center; gap: 14px; margin-top: 20px; border-top: 1px solid #eef2f8; padding-top: 18px; }
+        /* Real professional photos from randomuser.me (high quality) */
+        .client-info img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 2px solid #f59e0b; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .client-details strong { font-size: 1rem; color: #0f2b3d; }
+        .client-details .role { font-size: 0.7rem; color: #6c757d; margin-top: 2px; }
+        .receipt-preview {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #2b7e3a;
+            font-size: 0.8rem;
+        }
+        .loan-banner {
+            background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+            border-radius: 40px;
+            padding: 30px 40px;
+            margin: 40px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+        .form-section {
+            padding: 70px 0;
+            background: linear-gradient(120deg, #ffffff, #fef9e6);
+        }
+        .form-card {
+            background: white;
+            border-radius: 48px;
+            padding: 40px 36px;
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.15);
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        .form-row { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
+        .form-group { flex: 1; min-width: 200px; }
+        label { font-weight: 600; margin-bottom: 8px; display: block; color: #0f2b3d; }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 30px;
+            border: 1px solid #cfdee9;
+            background: #fff;
+            transition: 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.2);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            font-weight: 800;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: linear-gradient(135deg, #f59e0b, #d97706); transform: scale(1.01); }
+        .alert { margin-top: 20px; padding: 14px; border-radius: 50px; text-align: center; font-weight: 500; }
+        footer {
+            background: #0b1f2c;
+            color: #cddfe7;
+            padding: 50px 0 30px;
+        }
+        .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .copyright { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #2d4b65; }
+        @media (max-width: 750px) {
+            .hero-content h1 { font-size: 2.1rem; }
+            .nav-links { gap: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">FINANCE<span>EXPRESS</span> <i class="fas fa-bolt" style="font-size:1.2rem; color:#f59e0b;"></i></div>
+        <div class="nav-links">
+            <a href="#">Start</a>
+            <a href="#loans">Oferty</a>
+            <a href="#testimonials">Opinie</a>
+            <a href="#demande" class="btn-outline">Wniosek</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content animate-in">
+            <div class="hero-badge"><i class="fas fa-clock"></i> Przelew bankowy 15 min</div>
+            <h1>Szybka pożyczka prywatna <br> od <span class="highlight">3 000 zł</span></h1>
+            <p>Dowolna kwota od 3 000 zł w górę. Okres spłaty od 1 miesiąca do 15 lat. Błyskawiczny przelew bankowy.</p>
+            <div class="hero-stats">
+                <div class="stat-item"><span class="stat-number">✓ 15 min</span><span>Szybkość</span></div>
+                <div class="stat-item"><span class="stat-number">✓ 98%</span><span>Zadowolenia</span></div>
+                <div class="stat-item"><span class="stat-number">✓ 24/7</span><span>Pomoc</span></div>
+            </div>
+            <a href="#demande" class="btn-primary"><i class="fas fa-paper-plane"></i> Złóż wniosek</a>
+            <div class="transfer-animation">
+                <i class="fas fa-university"></i>
+                <div class="transfer-line"></div>
+                <i class="fas fa-mobile-alt"></i>
+                <div class="transfer-line"></div>
+                <i class="fas fa-check-circle" style="color:#2b7e3a;"></i>
+            </div>
+            <div class="floating-icons">
+                <i class="fas fa-coins"></i> <i class="fas fa-money-bill-wave"></i> <i class="fas fa-exchange-alt"></i>
+                <span style="margin-left: 8px; font-size:0.8rem;">Przelew w 15 minut!</span>
+            </div>
+        </div>
+        <div class="hero-image animate-in">
+            <div class="badge-rapide"><i class="fas fa-bolt"></i> Natychmiastowy przelew</div>
+            <i class="fas fa-exchange-alt" style="font-size: 4rem; margin: 20px 0; color:#1e3a5f;"></i>
+            <p>💰 Przelew bankowy w 15 minut</p>
+            <small>Środki dostępne po akceptacji — dowolna kwota od 3000 zł</small>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Dlaczego my?</h2>
+        <div class="cards">
+            <div class="feature-card"><i class="fas fa-tachometer-alt"></i><h3>Błyskawicznie</h3><p>Decyzja i przelew 15 min</p></div>
+            <div class="feature-card"><i class="fas fa-hand-holding-usd"></i><h3>Dowolna kwota</h3><p>od 3 000 zł (bez górnego limitu*)</p><small style="font-size:0.7rem">*indywidualnie do negocjacji</small></div>
+            <div class="feature-card"><i class="fas fa-calendar-alt"></i><h3>Elastyczny okres</h3><p>1 miesiąc – 15 lat</p></div>
+            <div class="feature-card"><i class="fas fa-lock"></i><h3>Bezpieczeństwo</h3><p>Bankowość, dane chronione</p></div>
+        </div>
+    </div>
+</section>
+
+<div class="container premium-showcase">
+    <h2 class="section-title">Nasze karty ekskluzywne</h2>
+    <div class="card-tiers">
+        <div class="tier-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Crect width='200' height='130' rx='15' fill='%231e293b'/%3E%3Ctext x='30' y='45' fill='%23fbbf24' font-size='18' font-weight='bold'%3EFINANCE%3C/text%3E%3Ctext x='30' y='80' fill='white' font-size='24' font-weight='bold'%3EUltra%3C/text%3E%3C/svg%3E" alt="Ultra"><h4>Ultra</h4><p>Szybki przelew</p></div>
+        <div class="tier-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Crect width='200' height='130' rx='15' fill='%23374151'/%3E%3Ctext x='30' y='45' fill='%239ca3af' font-size='18'%3EFINANCE%3C/text%3E%3Ctext x='30' y='80' fill='%23e5e7eb' font-size='24' font-weight='bold'%3EMetal%3C/text%3E%3C/svg%3E" alt="Metal"><h4>Metal</h4><p>Limit premium</p></div>
+        <div class="tier-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'%3E%3Crect width='200' height='130' rx='15' fill='%234d7c8c'/%3E%3Ctext x='30' y='45' fill='%23ffd966' font-size='18'%3EFINANCE%3C/text%3E%3Ctext x='30' y='80' fill='white' font-size='24' font-weight='bold'%3EPREMIUM%3C/text%3E%3C/svg%3E" alt="Premium"><h4>Premium</h4><p>VIP Concierge</p></div>
+    </div>
+</div>
+
+<section id="loans" class="loan-offers">
+    <div class="container">
+        <h2 class="section-title">Nasze rozwiązania pożyczkowe</h2>
+        <div class="loan-grid">
+            <div class="loan-card"><div class="loan-icon">🏦</div><div class="loan-title">Pożyczka osobista</div><div class="loan-detail"><p>✔️ Kwota: od 3 000 zł</p><p>📆 Okres: 1 – 180 mies.</p><p>⚡ Preferencyjne oprocentowanie</p></div><a href="#demande" class="btn-sm">Złóż wniosek →</a></div>
+            <div class="loan-card"><div class="loan-icon">🏡</div><div class="loan-title">Pożyczka hipoteczna</div><div class="loan-detail"><p>✔️ Kwota: od 50 000 zł</p><p>📆 Okres: 12 – 180 mies.</p><p>🏦 Konkurencyjne stawki</p></div><a href="#demande" class="btn-sm">Złóż wniosek →</a></div>
+            <div class="loan-card"><div class="loan-icon">🚗</div><div class="loan-title">Pożyczka auto/moto</div><div class="loan-detail"><p>✔️ Kwota: od 10 000 zł</p><p>📆 Okres: 3 – 120 mies.</p><p>🔧 Elastyczny wkład własny</p></div><a href="#demande" class="btn-sm">Złóż wniosek →</a></div>
+            <div class="loan-card"><div class="loan-icon">🎓</div><div class="loan-title">Pożyczka studencka</div><div class="loan-detail"><p>✔️ Kwota: od 3 000 zł</p><p>📆 Okres: 6 – 120 mies.</p><p>✍️ Bez ścisłych zaświadczeń</p></div><a href="#demande" class="btn-sm">Złóż wniosek →</a></div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="loan-banner">
+        <div class="loan-banner-content"><h3>Pożyczka osobista <i class="fas fa-gem"></i></h3><p>Zrealizuj swoje marzenia!</p><small>Kredyt zobowiązuje — sprawdź zdolność kredytową.</small></div>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Crect width='200' height='120' rx='20' fill='%23fef9c3'/%3E%3Ctext x='40' y='45' fill='%238b5a2b' font-size='22' font-weight='bold'%3EPOŻYCZKA%3C/text%3E%3Ctext x='40' y='85' fill='%238b5a2b' font-size='28' font-weight='bold'%3EOSOBISTA%3C/text%3E%3C/svg%3E" alt="Pożyczka">
+    </div>
+</div>
+
+<!-- PROFESSIONAL TESTIMONIALS with REAL clean photos & receipt simulation -->
+<section id="testimonials" class="testimonials">
+    <div class="container">
+        <h2 class="section-title">Zaufali nam profesjonaliści ★</h2>
+        <div class="testi-grid">
+            <!-- testimonial 1 - kobieta, dyrektor finansowy -->
+            <div class="testi-card">
+                <div class="stars">★★★★★</div>
+                <div class="testi-text">"Szybka decyzja kredytowa, profesjonalne podejście. Cały proces od wniosku do przelewu trwał 20 minut. Otrzymaliśmy 187 000 zł na rozwój firmy. Jesteśmy pod wrażeniem."</div>
+                <div class="client-info">
+                    <img src="https://randomuser.me/api/portraits/women/89.jpg" alt="Katarzyna Malinowska">
+                    <div class="client-details">
+                        <strong>Katarzyna Malinowska</strong>
+                        <div class="role">Dyrektor Finansowy, Grupa Adler</div>
+                    </div>
+                </div>
+                <div class="receipt-preview">
+                    <i class="fas fa-receipt" style="font-size: 1.4rem;"></i>
+                    <div><strong>Potwierdzenie przelewu</strong><br>Kwota: 187 000 zł | Data: 14.05.2025 · 13:42<br>Nr referencyjny: FIN/PL/3721X</div>
+                    <i class="fas fa-check-circle" style="color:#2b7e3a; margin-left: auto;"></i>
+                </div>
+            </div>
+            <!-- testimonial 2 - mężczyzna, przedsiębiorca -->
+            <div class="testi-card">
+                <div class="stars">★★★★★</div>
+                <div class="testi-text">"Zaciągnąłem pożyczkę hipoteczną w kwocie 520 000 zł. Całość sfinalizowana w jeden dzień roboczy. Przelew bankowy dotarł w 15 minut po podpisaniu umowy. Godny polecenia serwis."</div>
+                <div class="client-info">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Michał Wójcik">
+                    <div class="client-details">
+                        <strong>Michał Wójcik</strong>
+                        <div class="role">Przedsiębiorca, Właściciel nieruchomości</div>
+                    </div>
+                </div>
+                <div class="receipt-preview">
+                    <i class="fas fa-university" style="font-size: 1.4rem;"></i>
+                    <div><strong>Potwierdzenie przelewu bankowego</strong><br>520 000 zł | 02.06.2025 · 09:15<br>IBAN: PL*****7890</div>
+                    <i class="fas fa-check-circle" style="color:#2b7e3a;"></i>
+                </div>
+            </div>
+            <!-- testimonial 3 - kobieta, menedżerka -->
+            <div class="testi-card">
+                <div class="stars">★★★★★</div>
+                <div class="testi-text">"Bardzo przejrzysty proces, żadnych ukrytych kosztów. Wzięłam 43 000 zł na rozwój swojej działalności. Przelew natychmiastowy, a obsługa klienta dostępna 24/7. Profesjonalizm na najwyższym poziomie."</div>
+                <div class="client-info">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Joanna Lewicka">
+                    <div class="client-details">
+                        <strong>Joanna Lewicka</strong>
+                        <div class="role">CEO, Lewicka Consulting</div>
+                    </div>
+                </div>
+                <div class="receipt-preview">
+                    <i class="fas fa-mobile-alt" style="font-size: 1.4rem;"></i>
+                    <div><strong>Potwierdzenie BLIK / przelew</strong><br>Kwota: 43 000 zł | Data: 21.05.2025 · 11:03<br>ID transakcji: #TX-8743P</div>
+                    <i class="fas fa-check-circle" style="color:#2b7e3a;"></i>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 40px; text-align: center; font-size: 0.9rem; background: #fff; padding: 12px; border-radius: 60px; width: fit-content; margin-left: auto; margin-right: auto; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
+            <i class="fas fa-chart-line" style="color:#f59e0b;"></i> Ponad 3 200 zadowolonych klientów | 98% rekomenduje nasz serwis
+        </div>
+    </div>
+</section>
+
+<section id="demande" class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <h2 style="font-size: 2rem; margin-bottom: 8px;">Wniosek o pożyczkę</h2>
+            <p>Wypełnij formularz, a przelew bankowy zostanie wykonany w 15 minut od akceptacji.</p>
+            <form id="loanForm">
+                <div class="form-row">
+                    <div class="form-group"><label>Imię *</label><input type="text" id="imie" required placeholder="Twoje imię"></div>
+                    <div class="form-group"><label>Nazwisko *</label><input type="text" id="nazwisko" required placeholder="Twoje nazwisko"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>E-mail *</label><input type="email" id="email_klient" required placeholder="przyklad@email.com"></div>
+                    <div class="form-group"><label>Potwierdź E-mail *</label><input type="email" id="email_confirm" required placeholder="Potwierdź email"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label><i class="fab fa-whatsapp"></i> WhatsApp / Telefon *</label><input type="tel" id="telefon" required placeholder="+48 500 600 700"></div>
+                    <div class="form-group"><label>Rodzaj pożyczki *</label><select id="typPozyczki"><option>Pożyczka osobista</option><option>Pożyczka hipoteczna</option><option>Pożyczka auto/moto</option><option>Pożyczka studencka</option><option>Pożyczka firmowa</option></select></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Kwota (zł) *</label>
+                        <input type="number" id="kwota" placeholder="np. 15000 lub 250000" required>
+                        <small style="font-size: 0.7rem; color:#f59e0b;">Minimalna kwota: 3 000 zł | Możesz wpisać dowolną kwotę ≥ 3 000 zł</small>
+                    </div>
+                    <div class="form-group"><label>Okres spłaty *</label><select id="okres"><option value="1 miesiąc">1 miesiąc</option><option value="6 miesięcy">6 miesięcy</option><option value="12 miesięcy">12 miesięcy</option><option value="24 miesiące">24 miesiące</option><option value="60 miesięcy">60 miesięcy</option><option value="120 miesięcy">120 miesięcy</option><option value="180 miesięcy" selected>180 miesięcy (15 lat)</option></select></div>
+                </div>
+                <div class="form-group"><label>Dodatkowa wiadomość</label><textarea id="komentarz" rows="2" placeholder="Dodatkowe informacje..."></textarea></div>
+                <div class="form-group"><label><i class="fas fa-check-circle"></i> Akceptuję szybką weryfikację (15 min)</label><input type="checkbox" id="regulamin" required> <span>Potwierdzam, że podane dane są prawdziwe.</span></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-bolt"></i> Wyślij wniosek – Przelew 15 min</button>
+                <div id="formFeedback" class="alert" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-flex">
+            <div class="footer-col"><h4>FINANCE EXPRESS</h4><p>Szybka pożyczka prywatna<br>od 3 000 zł<br>Przelew bankowy w 15 min</p></div>
+            <div class="footer-col"><h4>Linki</h4><a href="#">Strona główna</a><a href="#loans">Oferty</a><a href="#testimonials">Opinie</a><a href="#demande">Wniosek</a></div>
+            <div class="footer-col"><h4>Kontakt</h4><p><i class="fas fa-envelope"></i> noreply.kontakt.pl@gmail.com</p><p><i class="fab fa-whatsapp"></i> noreply.kontakt.pl@gmail.com</p></div>
+        </div>
+        <div class="copyright">© 2025 FinanceExpress – Przelew bankowy w 15 minut. Kwota dowolna od 3 000 zł.</div>
+    </div>
+</footer>
+
+<script>
+    const form = document.getElementById('loanForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+    const DESTINATION_EMAIL = "noreply.kontakt.pl@gmail.com";
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const imie = document.getElementById('imie').value.trim();
+        const nazwisko = document.getElementById('nazwisko').value.trim();
+        const email = document.getElementById('email_klient').value.trim();
+        const emailConfirm = document.getElementById('email_confirm').value.trim();
+        const telefon = document.getElementById('telefon').value.trim();
+        const kwotaRaw = document.getElementById('kwota').value.trim();
+        const kwota = parseFloat(kwotaRaw);
+        const okres = document.getElementById('okres').value;
+        const typ = document.getElementById('typPozyczki').value;
+        const komentarz = document.getElementById('komentarz').value.trim();
+        const regulamin = document.getElementById('regulamin').checked;
+
+        if (!imie || !nazwisko || !email || !emailConfirm || !telefon || kwotaRaw === "") {
+            showFeedback("Wypełnij wszystkie wymagane pola (Imię, Nazwisko, Email, Telefon, Kwota).", "error");
+            return;
+        }
+        if (email !== emailConfirm) { showFeedback("Adresy e-mail nie są zgodne.", "error"); return; }
+        if (isNaN(kwota) || kwota < 3000) { showFeedback("Kwota musi wynosić co najmniej 3 000 zł.", "error"); return; }
+        if (!telefon.match(/^[\+\d\s\-\(\)]{5,25}$/)) { showFeedback("Wprowadź poprawny numer telefonu.", "error"); return; }
+        if (!regulamin) { showFeedback("Musisz zaakceptować warunki.", "error"); return; }
+
+        const temat = `WNIOSEK POŻYCZKA - ${imie} ${nazwisko} - ${kwota.toLocaleString()} zł`;
+        const tresc = `Nowy wniosek o pożyczkę Express\n\nDane klienta:\nImię i nazwisko: ${imie} ${nazwisko}\nEmail: ${email}\nTelefon: ${telefon}\nKwota: ${kwota.toLocaleString()} zł\nOkres spłaty: ${okres}\nRodzaj pożyczki: ${typ}\nDodatkowe uwagi: ${komentarz || "Brak"}\n\n---\nProsimy o kontakt i przelew bankowy w 15 minut.`;
+
+        window.location.href = `mailto:${DESTINATION_EMAIL}?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(tresc)}`;
+        showFeedback("✅ Wniosek przygotowany! Otworzy się program pocztowy. Wyślij wiadomość, a przelew trafi na konto w 15 minut.", "success");
+        
+        setTimeout(() => { if (confirm("Czy chcesz zresetować formularz?")) form.reset(); setTimeout(() => feedbackDiv.style.display = "none", 4000); }, 2500);
+    });
+
+    function showFeedback(msg, type) {
+        feedbackDiv.style.display = "block";
+        feedbackDiv.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i> ${msg}`;
+        feedbackDiv.style.background = type === 'success' ? '#e0f2e9' : '#ffe6e5';
+        feedbackDiv.style.color = type === 'success' ? '#1f5e3a' : '#b91c1c';
+        setTimeout(() => { if(type !== 'success') feedbackDiv.style.display = "none"; }, 5000);
+    }
+    
+    const kwotaInput = document.getElementById('kwota');
+    kwotaInput.addEventListener('blur', function() { let val = parseFloat(this.value); if (this.value !== "" && val < 3000) this.value = 3000; });
+    kwotaInput.addEventListener('input', function() { if(this.value < 0) this.value = 3000; });
+</script>
+</body>
+</html>
